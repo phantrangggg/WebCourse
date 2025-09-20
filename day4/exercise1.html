@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khóa học lập trình web cho học sinh</title>
+    <link
+      rel="icon"
+      href="https://cdn-icons-png.flaticon.com/512/1055/1055687.png"
+      type="image/png"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f5f8fa;
+        color: #333;
+      }
+
+      header {
+        background-color: #007acc;
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .container {
+        padding: 20px;
+        max-width: 960px;
+        margin: auto;
+      }
+
+      .video-wrapper,
+      .audio-wrapper {
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 12px;
+        text-align: center;
+      }
+
+      form {
+        background-color: #e9f7ff;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 30px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+
+      button {
+        background-color: #007acc;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #005f99;
+      }
+
+      .quote {
+        font-style: italic;
+        background-color: #f0f0f0;
+        padding: 15px;
+        border-left: 4px solid #007acc;
+        margin: 20px 0;
+      }
+
+      footer {
+        text-align: center;
+        padding: 15px;
+        background-color: #333;
+        color: white;
+        margin-top: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Trang web giới thiệu khóa học lập trình web -->
+    <header>
+      <h1>Khóa học Lập Trình Web cho Học Sinh</h1>
+      <p>Học từ con số 0 đến tạo website đầu tay!</p>
+    </header>
+
+    <div class="container">
+      <div class="video-wrapper">
+        <h2>🎥 Video giới thiệu khóa học</h2>
+        <iframe
+          width="100%"
+          height="400"
+          src="https://www.youtube.com/embed/qz0aGYrrlhU"
+          title="HTML Crash Course for Beginners"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        >
+        </iframe>
+      </div>
+
+      <div class="audio-wrapper">
+        <h2>🎧 Nhạc nền nhẹ nhàng khi học</h2>
+        <audio controls>
+          <source src="lofi-study-beat.mp3" type="audio/mpeg" />
+          Trình duyệt không hỗ trợ audio.
+        </audio>
+      </div>
+
+      <h2>📆 Lịch học dự kiến</h2>
+      <table>
+        <tr>
+          <th>Tuần</th>
+          <th>Nội dung</th>
+          <th>Thời lượng</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>HTML cơ bản</td>
+          <td>4 buổi</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>CSS cơ bản</td>
+          <td>4 buổi</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Dự án mini website</td>
+          <td>4 buổi</td>
+        </tr>
+      </table>
+
+      <div class="quote">
+        “Code là công cụ để em biến ý tưởng thành hiện thực.”
+      </div>
+
+      <h2>📝 Đăng ký tham gia</h2>
+      <form>
+        <label for="name">Họ và tên:</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="age">Tuổi:</label>
+        <input type="number" id="age" name="age" />
+
+        <label for="email">Email liên hệ:</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="level">Mức độ kinh nghiệm:</label>
+        <select id="level" name="level">
+          <option value="beginner">Mới bắt đầu</option>
+          <option value="basic">Đã biết cơ bản</option>
+          <option value="advance">Đã từng học chuyên sâu</option>
+        </select>
+
+        <label for="goal">Mục tiêu học lập trình của bạn:</label>
+        <textarea id="goal" name="goal" rows="3"></textarea>
+
+        <button type="submit">Gửi đăng ký</button>
+      </form>
+
+      <h2>🔗 Tài nguyên học tập</h2>
+      <ul>
+        <li>
+          <a href="https://www.w3schools.com" target="_blank"
+            >W3Schools - Học HTML, CSS</a
+          >
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@programmingwithmosh" target="_blank"
+            >YouTube - Lập trình với Mosh</a
+          >
+        </li>
+        <li>
+          <a href="https://developer.mozilla.org/vi/" target="_blank"
+            >MDN Web Docs</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <footer>
+      <!-- Đây là phần chân trang -->
+      <p>© 2025 - Website được tạo bởi học sinh lớp học lập trình web</p>
+    </footer>
+  </body>
+</html>
