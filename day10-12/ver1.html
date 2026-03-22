@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nguyễn Minh Nam - Học sinh cấp 2 yêu thích lập trình</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
+    />
+    <style>
+      :root {
+        --primary: #03045e;
+        --neutral: #ffffff;
+        --accent: #0077b6;
+      }
+
+      body {
+        scroll-behavior: smooth;
+        font-family: "Roboto", sans-serif;
+        background-color: var(--neutral);
+        color: var(--primary);
+      }
+
+      .navbar {
+        background-color: var(--primary);
+      }
+      .navbar-nav .nav-link {
+        color: white;
+        transition: 0.3s;
+      }
+      .navbar-nav .nav-link:hover {
+        color: white;
+        text-decoration: underline;
+      }
+
+      .hero {
+        background-color: var(--primary);
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+      }
+      .hero img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 20px;
+        border: 3px solid white;
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .section.bg-light {
+        background-color: var(--neutral);
+      }
+
+      h2 {
+        color: var(--primary);
+        font-weight: bold;
+      }
+
+      .progress {
+        height: 20px;
+        background-color: #e9ecef;
+      }
+      .progress-bar {
+        background-color: var(--primary) !important;
+      }
+
+      .card {
+        margin-bottom: 30px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        border: none;
+        border-radius: 10px;
+        background-color: var(--neutral);
+        height: 100%;
+      }
+      .card-title {
+        font-weight: bold;
+        color: var(--primary);
+      }
+      .card-text {
+        color: var(--primary);
+      }
+
+      .form-control,
+      .btn {
+        border-radius: 0.5rem;
+      }
+      .btn-primary {
+        background-color: var(--primary);
+        border: none;
+      }
+      .btn-primary:hover {
+        background-color: #00004c;
+      }
+
+      footer {
+        background-color: var(--primary);
+        color: white;
+        padding: 20px 0;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <a class="navbar-brand" href="#">Profile</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navMenu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#about">Giới thiệu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#education">Học tập</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#activities">Hoạt động</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#skills">Kỹ năng</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projects">Dự án</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Liên hệ</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero" id="about">
+      <div class="container">
+        <img
+          src="https://images.unsplash.com/photo-1655487420177-54b4d969c5a7?q=80&w=3088&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="Ảnh đại diện"
+        />
+        <h1>Xin chào, tôi là Nam</h1>
+        <p class="lead">Học sinh cấp 2, yêu thích lập trình và thiết kế web.</p>
+        <p>
+          Tôi bắt đầu học lập trình từ năm lớp 6 và đã tạo ra một số dự án nhỏ
+          giúp ích cho việc học và giải trí.
+        </p>
+        <p>
+          Tôi đặc biệt hứng thú với giao diện người dùng và các trang web tương
+          tác.
+        </p>
+      </div>
+    </div>
+
+    <!-- Education Timeline -->
+    <div class="section bg-light" id="education">
+      <div class="container">
+        <h2 class="text-center mb-5">Lý lịch học tập</h2>
+        <div class="timeline">
+          <div class="timeline-container left">
+            <div class="timeline-content">
+              <span class="timeline-year">2016 - 2021</span>
+              <h3>Trường Tiểu học XYZ</h3>
+              <p>
+                Hoàn thành chương trình tiểu học với thành tích xuất sắc. Tham
+                gia nhiều hoạt động ngoại khóa và bắt đầu làm quen với máy tính.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-container right">
+            <div class="timeline-content">
+              <span class="timeline-year">2021 - 2025</span>
+              <h3>Trường Trung học cơ sở ABC</h3>
+              <p>
+                Đang học chương trình THCS và tham gia các CLB về công nghệ
+                thông tin. Bắt đầu học lập trình web và phát triển các dự án
+                nhỏ.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-container left">
+            <div class="timeline-content">
+              <span class="timeline-year">2025 - 2028</span>
+              <h3>Trường THPT DEF</h3>
+              <p>
+                Dự kiến học chương trình THPT với định hướng chuyên về Công nghệ
+                thông tin. Mục tiêu phát triển kỹ năng lập trình và tham gia các
+                cuộc thi quốc gia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activities with Images -->
+    <div class="section" id="activities">
+      <div class="container">
+        <h2 class="text-center mb-5">Hoạt động ngoại khóa</h2>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="activity-card">
+              <img
+                src="https://2018media.idtech.com/images/blog/featured/1597707033_should-my-child-join-robotics-club-first-robotics.png"
+                alt="CLB Tin học"
+                class="card-img-top"
+              />
+              <div class="card-body">
+                <h5 class="card-title">CLB Tin học trường</h5>
+                <p class="card-text">
+                  <strong>Thời gian:</strong> 2022 - Hiện tại<br />
+                  <strong>Vai trò:</strong> Thành viên tích cực
+                </p>
+                <p class="card-text">
+                  Tham gia các hoạt động học tập, trao đổi kiến thức về máy tính
+                  và lập trình. Cùng các bạn giải quyết các bài toán thuật toán
+                  và thực hành lập trình.
+                </p>
+                <div>
+                  <span class="highlight">20 dự án</span>
+                  <span class="highlight">5 giải thưởng</span>
+                  <span class="highlight">100+ giờ code</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="activity-card">
+              <img
+                src="https://2018media.idtech.com/images/blog/featured/1597707033_should-my-child-join-robotics-club-first-robotics.png"
+                alt="Cuộc thi Thiết kế Website"
+                class="card-img-top"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Cuộc thi Thiết kế Website cấp quận</h5>
+                <p class="card-text">
+                  <strong>Thời gian:</strong> Tháng 5/2024<br />
+                  <strong>Vai trò:</strong> Thí sinh
+                </p>
+                <p class="card-text">
+                  Tham gia cuộc thi thiết kế website với chủ đề "Bảo vệ môi
+                  trường" và đạt giải khuyến khích. Học hỏi được nhiều kỹ năng
+                  thiết kế UI/UX và responsive design.
+                </p>
+                <div>
+                  <span class="highlight">Giải khuyến khích</span>
+                  <span class="highlight">30 đội tham gia</span>
+                  <span class="highlight">48 giờ hoàn thành</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="activity-card">
+              <img
+                src="https://2018media.idtech.com/images/blog/featured/1597707033_should-my-child-join-robotics-club-first-robotics.png"
+                alt="Tình nguyện viên"
+                class="card-img-top"
+              />
+              <div class="card-body">
+                <h5 class="card-title">
+                  Tình nguyện viên hướng dẫn học Scratch
+                </h5>
+                <p class="card-text">
+                  <strong>Thời gian:</strong> Hè 2023<br />
+                  <strong>Vai trò:</strong> Hướng dẫn viên
+                </p>
+                <p class="card-text">
+                  Hướng dẫn các em học sinh tiểu học học lập trình với Scratch
+                  trong chương trình hè của trường. Phát triển kỹ năng giảng dạy
+                  và giao tiếp.
+                </p>
+                <div>
+                  <span class="highlight">15 học sinh</span>
+                  <span class="highlight">10 buổi học</span>
+                  <span class="highlight">5 dự án hoàn thành</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills in 2 columns -->
+    <div class="section bg-light" id="skills">
+      <div class="container">
+        <h2 class="text-center mb-5">Kỹ năng</h2>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              HTML / CSS
+              <div class="progress">
+                <div class="progress-bar bg-success" style="width: 85%">
+                  85%
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              Javascript / jQuery
+              <div class="progress">
+                <div class="progress-bar bg-info" style="width: 75%">75%</div>
+              </div>
+            </div>
+            <div class="mb-3">
+              Bootstrap 4
+              <div class="progress">
+                <div class="progress-bar bg-warning" style="width: 80%">
+                  80%
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              Responsive Design
+              <div class="progress">
+                <div class="progress-bar bg-primary" style="width: 70%">
+                  70%
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              Python
+              <div class="progress">
+                <div class="progress-bar bg-success" style="width: 65%">
+                  65%
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              Adobe Photoshop
+              <div class="progress">
+                <div class="progress-bar bg-info" style="width: 60%">60%</div>
+              </div>
+            </div>
+            <div class="mb-3">
+              UI/UX Design
+              <div class="progress">
+                <div class="progress-bar bg-warning" style="width: 55%">
+                  55%
+                </div>
+              </div>
+            </div>
+            <div class="mb-3">
+              Git / GitHub
+              <div class="progress">
+                <div class="progress-bar bg-primary" style="width: 50%">
+                  50%
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="section" id="projects">
+      <div class="container">
+        <h2 class="text-center mb-4">Dự án đã làm</h2>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1628258334105-2a0b3d6efee1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNvZGluZ3xlbnwwfHwwfHx8MA%3D%3D"
+                class="card-img-top"
+                alt="Blog cá nhân"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Trang blog cá nhân</h5>
+                <p class="card-text">
+                  Tạo blog chia sẻ sở thích cá nhân, sử dụng HTML và Bootstrap.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1628258334105-2a0b3d6efee1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNvZGluZ3xlbnwwfHwwfHx8MA%3D%3D"
+                class="card-img-top"
+                alt="To-do List"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Web To-Do List</h5>
+                <p class="card-text">
+                  Ứng dụng ghi chú công việc đơn giản với jQuery.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card">
+              <img
+                src="https://images.unsplash.com/photo-1628258334105-2a0b3d6efee1?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fGNvZGluZ3xlbnwwfHwwfHx8MA%3D%3D"
+                class="card-img-top"
+                alt="Game nhỏ"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Game Đố Vui</h5>
+                <p class="card-text">
+                  Trò chơi nhỏ giúp luyện trí nhớ và phản xạ nhanh, dùng
+                  HTML/CSS và JS.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="section bg-light" id="contact">
+      <div class="container">
+        <h2 class="text-center mb-4">Liên hệ</h2>
+        <div class="row">
+          <div class="col-md-6">
+            <form class="mt-4">
+              <div class="form-group">
+                <label for="email">Email của bạn</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="Nhập email"
+                />
+              </div>
+              <div class="form-group">
+                <label for="message">Tin nhắn</label>
+                <textarea
+                  class="form-control"
+                  id="message"
+                  rows="5"
+                  placeholder="Nội dung..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Gửi</button>
+            </form>
+          </div>
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Thông tin liên hệ</h5>
+                <p class="card-text">
+                  <i class="bi bi-envelope contact-icon"></i>
+                  namhoclaptrinh@example.com
+                </p>
+                <p class="card-text">
+                  <i class="bi bi-telephone contact-icon"></i> 0123 456 789
+                </p>
+                <p class="card-text">
+                  <i class="bi bi-geo-alt contact-icon"></i> Hà Nội, Việt Nam
+                </p>
+                <p class="card-text">
+                  <i class="bi bi-github contact-icon"></i> github.com/namcoder
+                </p>
+                <p class="card-text">
+                  <i class="bi bi-facebook contact-icon"></i>
+                  facebook.com/namhoclaptrinh
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 Nam - Học sinh lập trình</p>
+    </footer>
+  </body>
+</html>

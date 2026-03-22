@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Clone - Bootstrap Version</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Roboto", Arial, sans-serif;
+        background-color: #0f0f0f;
+        color: #fff;
+      }
+
+      /* Header - Giảm CSS, dùng Bootstrap utilities */
+      .header {
+        background-color: #0f0f0f;
+        border-bottom: 1px solid #303030;
+      }
+
+      .logo i {
+        color: #ff0000;
+      }
+
+      /* Search - Tùy chỉnh Bootstrap form */
+      .search-box input {
+        background-color: #121212;
+        color: #aaa;
+        border: 1px solid #303030;
+        border-radius: 40px 0 0 40px;
+      }
+
+      .search-box input::placeholder {
+        color: #888;
+        opacity: 1;
+      }
+
+      .search-box input:focus {
+        border-color: #1c62b9;
+        background-color: #121212;
+        color: #fff;
+        box-shadow: none;
+      }
+
+      .search-btn {
+        background-color: #222222;
+        border: 1px solid #303030;
+        border-left: none;
+        border-radius: 0 40px 40px 0;
+        color: #fff;
+      }
+
+      .search-btn:hover {
+        background-color: #3a3a3a;
+      }
+
+      /* Sidebar - Giữ fixed positioning */
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 60px;
+        width: 240px;
+        height: calc(100vh - 60px);
+        background-color: #0f0f0f;
+        overflow-y: auto;
+        border-right: 1px solid #303030;
+      }
+
+      .sidebar-item {
+        color: #fff;
+        text-decoration: none;
+        transition: background-color 0.2s;
+      }
+
+      .sidebar-item:hover {
+        background-color: #272727;
+        color: #fff;
+      }
+
+      .sidebar-item.active {
+        background-color: #272727;
+      }
+
+      /* Main content margin */
+      .main-content {
+        margin-left: 240px;
+      }
+
+      /* Video card - Dùng Bootstrap card */
+      .video-card {
+        cursor: pointer;
+        transition: transform 0.2s;
+        background-color: transparent;
+        border: none;
+      }
+
+      .video-card:hover {
+        transform: scale(1.02);
+      }
+
+      .video-thumbnail {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background-color: #202020;
+        border-radius: 12px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .video-thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .video-duration {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        background-color: rgba(0, 0, 0, 0.8);
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+      }
+
+      .channel-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: #ff0000;
+        flex-shrink: 0;
+      }
+
+      .video-title {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.4;
+        max-height: 2.8em;
+        overflow: hidden;
+        color: #fff;
+      }
+
+      /* Modal - Tùy chỉnh Bootstrap Modal */
+      .video-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        z-index: 2000;
+        overflow-y: auto;
+      }
+
+      .video-modal.active {
+        display: block;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        font-size: 40px;
+        color: #fff;
+        cursor: pointer;
+        z-index: 2001;
+      }
+
+      .video-player {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background-color: #000;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .video-player iframe {
+        width: 100%;
+        height: 100%;
+      }
+
+      .channel-avatar-large {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background-color: #ff0000;
+        font-size: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          width: 70px;
+        }
+
+        .sidebar-item span {
+          display: none;
+        }
+
+        .main-content {
+          margin-left: 70px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header - Dùng Bootstrap Navbar utilities -->
+    <div
+      class="header position-sticky top-0 d-flex align-items-center justify-content-between p-2 px-3"
+      style="z-index: 1000"
+    >
+      <a
+        href="#"
+        class="logo text-decoration-none text-white d-flex align-items-center gap-2 fs-5 fw-bold"
+      >
+        <i class="fab fa-youtube fs-3"></i>
+        <span>YouTube</span>
+      </a>
+
+      <div class="search-container d-flex gap-2" style="flex: 0 1 600px">
+        <div class="search-box d-flex flex-fill">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Tìm kiếm"
+            class="form-control"
+          />
+          <button class="search-btn btn px-4" onclick="searchVideos()">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <i class="fas fa-user-circle fs-2 text-secondary"></i>
+      </div>
+    </div>
+
+    <!-- Sidebar - Dùng Bootstrap utilities cho spacing -->
+    <div class="sidebar py-2">
+      <a
+        href="#"
+        class="sidebar-item active d-flex align-items-center gap-3 px-4 py-2"
+      >
+        <i class="fas fa-home fs-5" style="width: 24px"></i>
+        <span>Trang chủ</span>
+      </a>
+      <a
+        href="#"
+        class="sidebar-item d-flex align-items-center gap-3 px-4 py-2"
+      >
+        <i class="fas fa-fire fs-5" style="width: 24px"></i>
+        <span>Thịnh hành</span>
+      </a>
+      <a
+        href="#"
+        class="sidebar-item d-flex align-items-center gap-3 px-4 py-2"
+      >
+        <i class="fas fa-folder fs-5" style="width: 24px"></i>
+        <span>Thư viện</span>
+      </a>
+      <a
+        href="#"
+        class="sidebar-item d-flex align-items-center gap-3 px-4 py-2"
+      >
+        <i class="fas fa-history fs-5" style="width: 24px"></i>
+        <span>Lịch sử</span>
+      </a>
+      <a
+        href="#"
+        class="sidebar-item d-flex align-items-center gap-3 px-4 py-2"
+      >
+        <i class="fas fa-clock fs-5" style="width: 24px"></i>
+        <span>Xem sau</span>
+      </a>
+    </div>
+
+    <!-- Main Content - Dùng Bootstrap Grid -->
+    <div class="main-content p-4">
+      <div class="container-fluid">
+        <div class="row g-3" id="videoGrid"></div>
+      </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+      <span class="close-modal" onclick="closeVideo()">&times;</span>
+      <div class="container py-5" style="max-width: 1000px">
+        <div class="video-player mb-3" id="videoPlayer"></div>
+        <h1 class="fs-4 fw-medium my-3" id="modalTitle"></h1>
+        <div
+          class="d-flex justify-content-between align-items-center py-3 border-bottom border-secondary"
+        >
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="channel-avatar-large d-flex align-items-center justify-content-center fw-bold"
+              id="modalAvatar"
+            ></div>
+            <div>
+              <div class="fw-medium" id="modalChannel"></div>
+              <div class="small" style="color: #aaa" id="modalViews"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const videos = [
+        {
+          id: 1,
+          title: "Hướng dẫn học lập trình web từ đầu cho người mới bắt đầu",
+          channel: "Tech Channel",
+          views: "1.2M lượt xem",
+          time: "2 ngày trước",
+          duration: "15:30",
+          thumbnail: "https://picsum.photos/seed/1/640/360",
+          videoUrl: "https://www.youtube.com/embed/W6NZfCO5SIk",
+        },
+        {
+          id: 2,
+          title: "Top 10 thủ thuật JavaScript bạn nên biết",
+          channel: "Code Master",
+          views: "850K lượt xem",
+          time: "1 tuần trước",
+          duration: "12:45",
+          thumbnail: "https://picsum.photos/seed/2/640/360",
+          videoUrl: "https://www.youtube.com/embed/PkZNo7MFNFg",
+        },
+        {
+          id: 3,
+          title: "React vs Vue: So sánh chi tiết framework Frontend",
+          channel: "Dev World",
+          views: "2.1M lượt xem",
+          time: "3 ngày trước",
+          duration: "20:15",
+          thumbnail: "https://picsum.photos/seed/3/640/360",
+          videoUrl: "https://www.youtube.com/embed/SqcY0GlETPk",
+        },
+        {
+          id: 4,
+          title: "Xây dựng ứng dụng Full Stack với Node.js và MongoDB",
+          channel: "Programming Hub",
+          views: "650K lượt xem",
+          time: "5 ngày trước",
+          duration: "25:40",
+          thumbnail: "https://picsum.photos/seed/4/640/360",
+          videoUrl: "https://www.youtube.com/embed/TlB_eWDSMt4",
+        },
+        {
+          id: 5,
+          title: "CSS Grid và Flexbox: Hướng dẫn hoàn chỉnh",
+          channel: "Design Code",
+          views: "920K lượt xem",
+          time: "4 ngày trước",
+          duration: "18:20",
+          thumbnail: "https://picsum.photos/seed/5/640/360",
+          videoUrl: "https://www.youtube.com/embed/JJSoEo8JSnc",
+        },
+        {
+          id: 6,
+          title: "API RESTful: Từ cơ bản đến nâng cao",
+          channel: "Backend Pro",
+          views: "1.5M lượt xem",
+          time: "1 tuần trước",
+          duration: "22:10",
+          thumbnail: "https://picsum.photos/seed/6/640/360",
+          videoUrl: "https://www.youtube.com/embed/-MTSQjw5DrM",
+        },
+        {
+          id: 7,
+          title: "TypeScript cho người mới bắt đầu",
+          channel: "Code Academy",
+          views: "780K lượt xem",
+          time: "2 tuần trước",
+          duration: "16:55",
+          thumbnail: "https://picsum.photos/seed/7/640/360",
+          videoUrl: "https://www.youtube.com/embed/BwuLxPH8IDs",
+        },
+        {
+          id: 8,
+          title: "Tối ưu hiệu suất website với Lazy Loading",
+          channel: "Performance Tips",
+          views: "540K lượt xem",
+          time: "3 ngày trước",
+          duration: "14:30",
+          thumbnail: "https://picsum.photos/seed/8/640/360",
+          videoUrl: "https://www.youtube.com/embed/UB1O30fR-EE",
+        },
+      ];
+
+      let allVideos = [...videos];
+      let filteredVideos = [...videos];
+
+      function renderVideos(videoList) {
+        const grid = document.getElementById("videoGrid");
+        grid.innerHTML = "";
+
+        videoList.forEach((video) => {
+          const col = document.createElement("div");
+          col.className = "col-12 col-sm-6 col-md-4 col-lg-4";
+
+          col.innerHTML = `
+                    <div class="video-card" onclick="openVideo(${video.id})">
+                        <div class="video-thumbnail">
+                            <img src="${video.thumbnail}" alt="${video.title}">
+                            <span class="video-duration px-2 py-1">${
+                              video.duration
+                            }</span>
+                        </div>
+                        <div class="d-flex gap-3 mt-3">
+                            <div class="channel-avatar d-flex align-items-center justify-content-center fw-bold">
+                                ${video.channel.charAt(0)}
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3 class="video-title mb-1">${video.title}</h3>
+                                <div class="small" style="color: #aaa;">
+                                    <div>${video.channel}</div>
+                                    <div>${video.views} • ${video.time}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+          grid.appendChild(col);
+        });
+      }
+
+      function openVideo(videoId) {
+        const video = allVideos.find((v) => v.id === videoId);
+        if (!video) return;
+
+        const modal = document.getElementById("videoModal");
+        const player = document.getElementById("videoPlayer");
+
+        player.innerHTML = `<iframe src="${video.videoUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+
+        document.getElementById("modalTitle").textContent = video.title;
+        document.getElementById("modalChannel").textContent = video.channel;
+        document.getElementById(
+          "modalViews"
+        ).textContent = `${video.views} • ${video.time}`;
+        document.getElementById("modalAvatar").textContent =
+          video.channel.charAt(0);
+
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeVideo() {
+        const modal = document.getElementById("videoModal");
+        const player = document.getElementById("videoPlayer");
+
+        player.innerHTML = "";
+        modal.classList.remove("active");
+        document.body.style.overflow = "auto";
+      }
+
+      function searchVideos() {
+        const searchTerm = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        if (searchTerm.trim() === "") {
+          filteredVideos = [...allVideos];
+        } else {
+          filteredVideos = allVideos.filter(
+            (video) =>
+              video.title.toLowerCase().includes(searchTerm) ||
+              video.channel.toLowerCase().includes(searchTerm)
+          );
+        }
+
+        renderVideos(filteredVideos);
+      }
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            searchVideos();
+          }
+        });
+
+      document
+        .getElementById("videoModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeVideo();
+          }
+        });
+
+      renderVideos(filteredVideos);
+    </script>
+  </body>
+</html>
