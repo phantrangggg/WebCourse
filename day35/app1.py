@@ -64,50 +64,35 @@ def home():
 # Video list
 @app.route("/videos")
 def video_list():
-
     conn = get_db_connection()
-
     videos = conn.execute("SELECT * FROM videos").fetchall()
-
     conn.close()
-
     return render_template("videos.html", videos=videos)
 
 
 # Video detail
 @app.route("/videos/<int:video_id>", methods=["GET", "POST"])
 def video_detail(video_id):
-
     conn = get_db_connection()
-
     if request.method == "POST":
-
         action = request.form.get("action")
-
         if action == "like":
-
             conn.execute(
                 "UPDATE videos SET likes = likes + 1 WHERE id = ?",
                 (video_id,)
             )
-
         if action == "dislike":
-
             conn.execute(
                 "UPDATE videos SET dislikes = dislikes + 1 WHERE id = ?",
                 (video_id,)
             )
-
         conn.commit()
-
     else:
-
         # increase views
         conn.execute(
             "UPDATE videos SET views = views + 1 WHERE id = ?",
             (video_id,)
         )
-
         conn.commit()
 
     video = conn.execute(
@@ -125,12 +110,10 @@ def video_detail(video_id):
 def add_video():
 
     if request.method == "POST":
-
         title = request.form.get("title")
         channel = request.form.get("channel")
 
         conn = get_db_connection()
-
         conn.execute(
             """
             INSERT INTO videos (title, channel, views, likes, dislikes)
@@ -138,7 +121,6 @@ def add_video():
             """,
             (title, channel)
         )
-
         conn.commit()
         conn.close()
 
@@ -166,9 +148,7 @@ def edit_video(video_id):
             """,
             (title, channel, video_id)
         )
-
         conn.commit()
-
         conn.close()
 
         return redirect(url_for("video_detail", video_id=video_id))
@@ -202,3 +182,50 @@ def delete_video(video_id):
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+
+
+
+
+# Cách 1
+videos = [
+    {
+        "id": 1,
+        "title": "Python for Beginners",
+        "channel": "Code Master",
+        "views": 1200,
+        "likes": 0,
+        "dislikes": 0,
+        "liked": False   # logic giả: user đã like chưa
+    },
+    {
+        "id": 2,
+        "title": "Top 10 Football Goals",
+        "channel": "Football TV",
+        "views": 5400,
+        "likes": 0,
+        "dislikes": 0,
+        "liked": False
+    }
+]
+
+@app.route("/videos")
+def video_list():
+    return render_template("videos.html", videos=videos)
+
+
+# Cách 2
+@app.route("/videos")
+def video_list():
+    videos = Video.query.all()
+    return render_template("videos.html", videos=videos)
+
+
+# Cách 3
+@app.route("/videos")
+def video_list():
+    conn = get_db_connection()
+    videos = conn.execute("SELECT * FROM videos").fetchall()
+    conn.close()
+    return render_template("videos.html", videos=videos)
