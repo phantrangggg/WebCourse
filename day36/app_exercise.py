@@ -145,7 +145,6 @@ def channels():
     conn.close()
     return render_template("channels.html", channels=channels)
 
-
 @app.route("/channels/<channel_id>")
 def channel_detail(channel_id):
     """
@@ -178,8 +177,10 @@ def users():
     Trang danh sách người dùng
     SQL dùng: SELECT *
     """
-    
-
+    conn = get_db()
+    users = conn.execute("""SELECT * FROM Users""").fetchall()
+    conn.close()
+    return render_template("users.html", users=users)
 
 @app.route("/users/<user_id>/history")
 def watch_history(user_id):
@@ -187,8 +188,6 @@ def watch_history(user_id):
     Trang lịch sử xem của 1 user
     SQL dùng: SELECT ... JOIN ... JOIN ... WHERE (3 bảng)
     """
-    
-
 
 @app.route("/users/<user_id>/subscriptions")
 def subscriptions(user_id):

@@ -153,13 +153,17 @@ def channel_detail(channel_id):
     SQL dùng: SELECT ... JOIN ... WHERE
     """
     conn = get_db()
-    channel = conn.execute("""
-        
-        """, (channel_id,)
+    channel = conn.execute(
+        "SELECT * FROM Channels WHERE ChannelID = ?", (channel_id,)
     ).fetchone()
 
     videos = conn.execute("""
-        
+        SELECT  v.VideoID, v.Title, v.ViewerCount, v.PublishDay,
+                c.Name AS ChannelName
+        FROM    Videos v
+        JOIN    Channels c ON v.ChannelID = c.ChannelID
+        WHERE   v.ChannelID = ?
+        ORDER BY v.PublishDay DESC
     """, (channel_id,)).fetchall()
     conn.close()
 
@@ -174,7 +178,10 @@ def users():
     Trang danh sách người dùng
     SQL dùng: SELECT *
     """
-    
+    conn = get_db()
+    users = conn.execute("SELECT * FROM Users ORDER BY UserID").fetchall()
+    conn.close()
+    return render_template("users.html", users=users)
 
 
 @app.route("/users/<user_id>/history")
@@ -183,7 +190,25 @@ def watch_history(user_id):
     Trang lịch sử xem của 1 user
     SQL dùng: SELECT ... JOIN ... JOIN ... WHERE (3 bảng)
     """
-    
+    conn = get_db()
+    user = conn.execute(
+        "SELECT * FROM Users WHERE UserID = ?", (user_id,)
+    ).fetchone()
+
+    history = conn.execute("""
+        SELECT  wh.WatchTime, v.Title, v.VideoID,
+                c.Name AS ChannelName, c.ChannelID
+        FROM    WatchHistory wh
+        JOIN    Videos   v ON wh.VideoID  = v.VideoID
+        JOIN    Channels c ON v.ChannelID = c.ChannelID
+        WHERE   wh.UserID = ?
+        ORDER BY wh.WatchTime DESC
+    """, (user_id,)).fetchall()
+    conn.close()
+
+    if user is None:
+        return "User không tồn tại", 404
+    return render_template("history.html", user=user, history=history)
 
 
 @app.route("/users/<user_id>/subscriptions")
@@ -192,7 +217,23 @@ def subscriptions(user_id):
     Trang kênh đã đăng ký của 1 user
     SQL dùng: SELECT ... JOIN ... WHERE
     """
-    
+    conn = get_db()
+    user = conn.execute(
+        "SELECT * FROM Users WHERE UserID = ?", (user_id,)
+    ).fetchone()
+
+    subs = conn.execute("""
+        SELECT  c.ChannelID, c.Name, c.SubscriberCount, s.SubscriberDate
+        FROM    Subscriptions s
+        JOIN    Channels c ON s.ChannelID = c.ChannelID
+        WHERE   s.UserID = ?
+        ORDER BY s.SubscriberDate DESC
+    """, (user_id,)).fetchall()
+    conn.close()
+
+    if user is None:
+        return "User không tồn tại", 404
+    return render_template("subscriptions.html", user=user, subs=subs)
 
 
 # =========================================================
